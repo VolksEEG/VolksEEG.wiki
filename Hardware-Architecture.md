@@ -1,0 +1,1 @@
+![Electronics Architecture](https://github.com/alcohen/EEG/blob/main/Images/EE_Architecture_Block_Diagram.png)
