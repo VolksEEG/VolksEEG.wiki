@@ -18,8 +18,8 @@ I created a 6V power supply:
 <p>
 Using 4 AA cells and the following parts from Amazon:
 
-* [Battery holders](https://smile.amazon.com/gp/product/B07BNMKNQX/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1)
-* [Connectors](https://smile.amazon.com/gp/product/B07V4F9NDK/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1)
+-- [Battery holders](https://smile.amazon.com/gp/product/B07BNMKNQX/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1) <p>
+-- [Connectors](https://smile.amazon.com/gp/product/B07V4F9NDK/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1)
 
 Install the [three files](https://www.ti.com/tool/ADS1299EEGFE-PDK?keyMatch=ADS1299EEGFE-PDK&tisearch=search-everything#order-start-development) located on the TI website.
 
