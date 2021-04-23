@@ -15,7 +15,17 @@ I created a 6V power supply:
 <a href="url"><img src="https://github.com/alcohen/EEG/blob/main/Images/ADS1299EEG-PDK_Power_Supply.jpeg" align="left" height="300"></a>
 </figure>
 
+<p>
 Using 4 AA cells and the following parts from Amazon:
 
 * [Battery holders](https://smile.amazon.com/gp/product/B07BNMKNQX/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1)
 * [Connectors](https://smile.amazon.com/gp/product/B07V4F9NDK/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1)
+
+Install the [three files](https://www.ti.com/tool/ADS1299EEGFE-PDK?keyMatch=ADS1299EEGFE-PDK&tisearch=search-everything#order-start-development) located on the TI website.
+
+Attach the power supply.
+
+Attach the USB.
+
+Fire up the ADS1299EEG-FE.exe software
+</p>
