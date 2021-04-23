@@ -13,7 +13,7 @@ I created a 6V power supply:
 
 ![Power Supply](https://github.com/alcohen/EEG/blob/main/Images/ADS1299EEG-PDK_Power_Supply.jpeg)
 
-[[images/ADS1299EEG-PDK_Power Supply.jpeg | width=200]]
+[[images/ADS1299EEG-PDK_Power Supply.jpeg | width="200"]]
 
 Using 4 AA cells and the following parts from Amazon:
 
