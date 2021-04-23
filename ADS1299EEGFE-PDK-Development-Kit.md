@@ -11,6 +11,8 @@ For noise reasons, battery power is preferred to mains power.
 
 I created a 6V power supply:
 
+![Power Supply](https://github.com/alcohen/EEG/wiki/images-ADS1299EEG-PDK-Power-Supply.jpeg)
+
 [[images/ADS1299EEG-PDK Power Supply.jpeg]]
 
 Using 4 AA cells and the following parts from Amazon:
