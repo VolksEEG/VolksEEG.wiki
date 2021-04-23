@@ -11,7 +11,7 @@ For noise reasons, battery power is preferred to mains power.
 
 I created a 6V power supply:
 
-![6V Power Supply](https://share.icloud.com/photos/0CHUwXCqSuV7D85lsrxHKN9Pg)
+![6V Power Supply](images/ADS1299EEG-PDK Power Supply.jpeg)
 
 Using 4 AA cells and the following parts from Amazon:
 
