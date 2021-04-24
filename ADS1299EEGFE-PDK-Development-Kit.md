@@ -1,3 +1,6 @@
+User Manual [here](https://www.ti.com/lit/pdf/slau443).
+Software downloads [here](https://www.ti.com/tool/ADS1299EEGFE-PDK#order-start-development).
+
 This dev kit includes two boards:
 1. An analog front-end board for evaluating the ADS1299
 2. A microcontroller-based platform the 1 plugs into
