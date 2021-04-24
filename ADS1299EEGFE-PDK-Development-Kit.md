@@ -27,5 +27,7 @@ Attach the power supply.
 
 Attach the USB.
 
+(The user manual mentions in 3.3.1 that you'll be asked to use a wizard to find the USB drivers. At least on my system, they were already installed by the installer so I was just able to move to running the executable.)
+
 Fire up the ADS1299EEG-FE.exe software
 </p>
