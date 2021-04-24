@@ -1,4 +1,4 @@
-User Manual [here](https://www.ti.com/lit/pdf/slau443).
+User Manual [here](https://www.ti.com/lit/pdf/slau443). <p>
 Software downloads [here](https://www.ti.com/tool/ADS1299EEGFE-PDK#order-start-development).
 
 This dev kit includes two boards:
