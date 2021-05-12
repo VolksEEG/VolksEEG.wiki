@@ -11,5 +11,4 @@ The initial scheme is as follows:
     1. The fourth byte contains the most significant eight bits of the sample value
 1. The first 64-byte report contains samples from channels 0-15. The second contains channels 16-31.
 
-
-
+The downside of this scheme is that it requires 1,024 reports to be sent each second, and the maximum rate supported by HID is a bit unclear - it may be as low as 1,000 reports per second. However, there's evidence that it's as high as 8000 reports per second, and testing indicates that 2,000 reports per second works fine between Teensy 4.1 (running Teensyduino) and a PC Windows application written in C#.
