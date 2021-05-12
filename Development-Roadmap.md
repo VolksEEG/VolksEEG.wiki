@@ -9,4 +9,5 @@ A few of these devices might be assembled and shared with medical researchers to
 # Phase 1: Research Device
 We will develop and produce a small quantity of devices (10? 20?) for use in medical research. This will be an "[MVP](https://en.wikipedia.org/wiki/Minimum_viable_product)" device generally capable of [IRB](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/institutional-review-boards-frequently-asked-questions) approval, e.g., it is electrically safe for use with humans, is demonstrated to work as claimed, etc. Hardware and software will be fully open source, and the hardware will accept/support user updates of software and firmware.
 
-Development will 
+Development will follow a process that is rigorous (requirements, specifications, verification test, etc) with regard to those items that are critical for IRB approval, which we currently (primarily) believe to be electrical safety.
+
