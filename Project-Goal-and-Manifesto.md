@@ -1,5 +1,5 @@
-Our goal is to create an EEG machine that's appropriate for clinical use, e.g., FDA cleared. We will follow a new paradigm for device development that we believe will:
-* Reduce costs
+Our goal is to create an EEG machine that's appropriate for clinical use, e.g., FDA cleared. We will follow a new paradigm for device development that, we believe, will:
+* Reduce device pricing
 * Increase accessibility for underserved markets
 * Increase innovation
 * Increase safety
