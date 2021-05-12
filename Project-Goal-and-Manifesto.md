@@ -1,8 +1,8 @@
 Our goal is to create an EEG machine that's appropriate for clinical use, e.g., FDA cleared. We will follow a new paradigm for device development that we believe will:
-* reduce costs
-* increase accessibility for underserved markets
-* increase innovation
-* increase safety
+* Reduce costs
+* Increase accessibility for underserved markets
+* Increase innovation
+* Increase safety
 
 The key differences between our new development paradigm and the status quo are as follows:
 
