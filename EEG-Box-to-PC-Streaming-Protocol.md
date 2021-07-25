@@ -1,7 +1,14 @@
 # Streaming Data from EEG to PC
-We'll start by using a simple protocol that should work quite well for a prototype, but we'll likely want to revisit t0 add niceties such as error detection once we move to a production device.
+We'll start by using a simple protocol that should work well for a prototype, but we'll likely want to revisit to add niceties such as error detection once we move to a production device.
 
-The initial scheme is as follows:
+The initial scheme is a stream of bytes over the serial port, as follows:
+
+| Byte # | What | Comment |
+|--:|---|---|
+|0|0xFF|Each group of samples starts with 0xFF for synchronization|
+|||
+|||
+
 
 1. One set of samples for all 32 channels is mapped into two 64-byte HID reports
 1. For each channel, each sample will be mapped into four bytes.
