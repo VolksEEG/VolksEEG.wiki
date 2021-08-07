@@ -1,27 +1,21 @@
 # Streaming Data from EEG to PC
+
+## Format
 We'll start by using a simple protocol that should work well for a prototype, but we'll likely want to revisit to add niceties such as error detection once we move to a production device.
 
-Data will come into the PC as a serial (over USB) stream of bytes. Each group of 32 samples (all sampled at one time) will start with:
-1. 0xFF synchronization byte so that the PC can find the start of a sample group if, for some reason, it starts to listen to the stream while the stream is already running. (Note that using 0xFF as a synchronization byte means that each sample byte must be constrained by the sender to be less than 0xFF).
-1. A 24-bit sequence number of the sample group. First group is 0, second is 1, etc. This could be used to check for a dropped group or similar.
- 
-Following the synchronization byte, each of the 32 channels will stream as 3 bytes, low-order byte first. There is no separator between each 3-byte set.
+The front end simultaneously acquires 32 24-bit samples. We'll be wicked creative and call each set of 32 samples a _sample set_.
 
-For example, the start of a stream would be as follows:
+Each sample set is sent to the PC as a serial (over USB) stream of bytes. These bytes are organized as triplets (three bytes each).
 
-| Byte # | What | Comment |
-|--:|---|---|
-|0|0xFF|synchronization flag for first group of samples|
-|1|0|sequence number of this sample group|
-|2|sample 1, least-significant byte|
-|4|sample 1, middle byte|
-|5|sample 1, most-significant byte|
-|6|sample 2, least-significant byte|
-|7|sample 2, middle byte|
-|8|sample 2, most-significant byte|
-...
+Each sample set has a sequence of triplets as follows:
+**Triplet 1:** First triplet of the group is 0xFFFFFF (three bytes of all ones). This serves to synchronize the PC if, for some reason, it starts to listen to the stream while the stream is already running. (Note that using 0xFF as a synchronization byte means that each sample byte must be constrained by the sender to be less than 0xFF).
+**Triplet 2:** Second triplet is the sequence number of the set, as a 24-bit unsigned integer. First set that's sent is 0, second set is 1, etc.
+**Triplets 3-34:** each channel's value, starting with channel 0. Least significant byte first.
+
+## Bandwidth
+
 Required bandwidth at 512 samples per second:
-1 + 4 + (32*3) = 101 bytes per sample group.
-96*512 = 51,712 bytes/second = 413,696 bits/sec
+34 triplets x 3 bytes/triplet = 102 bytes per sample set.
+102*512 = 52,224 bytes/second = 41,7792 bits/sec
 
 My understanding is that serial over USB can support at least 1Mbps (and often much more), so we should be good.
