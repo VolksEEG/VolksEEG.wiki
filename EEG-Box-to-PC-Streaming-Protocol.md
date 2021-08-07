@@ -8,8 +8,11 @@ The front end simultaneously acquires 32 24-bit samples. We'll be wicked creativ
 Each sample set is sent to the PC as a serial (over USB) stream of bytes. These bytes are organized as triplets (three bytes each).
 
 Each sample set has a sequence of triplets as follows:
+
 **Triplet 1:** First triplet of the group is 0xFFFFFF (three bytes of all ones). This serves to synchronize the PC if, for some reason, it starts to listen to the stream while the stream is already running. (Note that using 0xFF as a synchronization byte means that each sample byte must be constrained by the sender to be less than 0xFF).
+
 **Triplet 2:** Second triplet is the sequence number of the set, as a 24-bit unsigned integer. First set that's sent is 0, second set is 1, etc.
+
 **Triplets 3-34:** each channel's value, starting with channel 0. Least significant byte first.
 
 ## Bandwidth
