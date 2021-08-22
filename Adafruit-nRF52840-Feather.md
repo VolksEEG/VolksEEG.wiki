@@ -8,9 +8,9 @@ Notes:
 
 1. I added [this](https://www.adafruit.com/product/254) Adafruit SD card breakout board to the Feather, it works fine - just add the standard Arduino SD card library to the project, then pins connect as follows:
 
-Feather     SD Breakout
-MI          DO
-MO          DI
-SCK         CLK
+Feather     SD Breakout  
+MI          DO  
+MO          DI  
+SCK         CLK  
 
 CS (chip select) on the SD board can go to any digital GPIO, just call SD.begin with the pin number as an argument, e.g. I tied to Feather's D6 line so I called SD.begin(6) to initialize the card.
