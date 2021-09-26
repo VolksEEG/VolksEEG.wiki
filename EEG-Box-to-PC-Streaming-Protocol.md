@@ -13,7 +13,7 @@ Each sample set has a sequence of triplets as follows:
 
 **Triplet 2:** Second triplet is the sequence number of the set, as a 24-bit unsigned integer. First set that's sent is 0, second set is 1, etc.
 
-**Triplets 3-34:** each channel's value, starting with channel 0. Least significant byte first.
+**Triplets 3-10:** each channel's value, starting with channel 0. Least significant byte first.
 
 ## Bandwidth
 
