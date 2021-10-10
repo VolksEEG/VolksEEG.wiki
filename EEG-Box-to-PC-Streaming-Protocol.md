@@ -3,7 +3,7 @@
 ## Format
 We'll start by using a simple protocol that should work well for a prototype, but we'll likely want to revisit to add niceties such as error detection once we move to a production device.
 
-The front end simultaneously acquires 32 24-bit samples. We'll be wicked creative and call each set of 32 samples a _sample set_.
+The front end will eventually acquires 32 24-bit samples, but to start we'll be acquiring 8. We'll be wicked creative and call each set of 8 samples a _sample set_.
 
 Each sample set is sent to the PC as a serial (over USB) stream of bytes. These bytes are organized as triplets (three bytes each).
 
@@ -17,7 +17,7 @@ Each sample set has a sequence of triplets as follows:
 
 ## Bandwidth
 
-Required bandwidth at 512 samples per second:
+For 32 channels, required bandwidth at 512 samples per second:
 34 triplets x 3 bytes/triplet = 102 bytes per sample set.
 102*512 = 52,224 bytes/second = 41,7792 bits/sec
 
