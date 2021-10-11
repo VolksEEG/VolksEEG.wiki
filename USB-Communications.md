@@ -1,5 +1,5 @@
 # Required Throughput
-We are supporting:
+We are ultimately supporting:
 * 32 channels
 * 24 bits/sample
 * 512 samples/second
