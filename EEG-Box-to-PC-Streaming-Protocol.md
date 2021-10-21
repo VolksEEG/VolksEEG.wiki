@@ -13,8 +13,7 @@ Each sample set has a sequence of triplets as follows:
 
 **Triplet 2:** Second triplet is the sequence number of the set, as a 24-bit unsigned integer. First set that's sent is 0, second set is 1, etc.
 
-**Triplets 3-10:** each channel's value, starting with channel 0. Least significant byte first.
-
+**Triplets 3-10:** each channel's value, starting with channel 0. Least significant byte f
 ## Bandwidth
 
 For 32 channels, required bandwidth at 512 samples per second:
@@ -22,3 +21,39 @@ For 32 channels, required bandwidth at 512 samples per second:
 102*512 = 52,224 bytes/second = 41,7792 bits/sec
 
 My understanding is that serial over USB can support at least 1Mbps (and often much more), so we should be good.
+
+# Graham's Thoughts.
+
+## PC -> NRF Communications
+Below is the list of potential functionality I can foresee the Users requiring from the firmware
+- Starting Data capture.
+- Stopping Data Capture.
+- Set Sample Rate - Maybe any oversampling.
+- Measure impedance of an electrode.
+- Set individual channel settings 
+  - Channel On/Off
+  - Bias connection
+  - Gain
+- Control over GPIO (for enabling circuitry etc)
+- Set digital filtering (high pass, low pass, notch, band pass?)
+- Requesting current settings
+  - Capturing data.
+  - Sampling rate / data rate.
+  - channel settings.
+  - filter settings
+- Request Data - could be pushed by the NRF or requested by the PC.
+  - signed 16 bit values representing uV gives a range of +/- ~32mV.
+  - 8 x 2 bytes = 16 bytes for all channels
+  - **Alternatively** signed 32 bit values representing nV gives a range of +/- 2.14V
+  - 8 x 4 bytes = 32 bytes for all channels 
+
+## Framing of communications
+Current thoughts are that the above functionality will be wrapped in a minimal frame, similar to below, which can be part of the payload of whichever parent protocol is used.
+- Start Byte (Something like 0xA5)
+- Version of framing protocol (1 byte)
+- Length of payload (could be 8 or 16 bits)
+- Payload
+- checksum (16 or 32 bits)
+
+Estimated packet size for 8 channels of data = 24 bytes **or** 40 bytes depending on whether data is 16 bits or 32.
+
