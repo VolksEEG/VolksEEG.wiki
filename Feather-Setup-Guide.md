@@ -15,9 +15,10 @@
 You may encounter python prerequisite issues. Ensure you have python 3.5+ installed. If you still encounter issues on linux, try running `sudo apt-get install python3-venv` and restarting VS Code, as per [this platformIO github issue](https://github.com/platformio/platformio-core-installer/issues/85).
 
 # Connecting the SWD breakout board
-### Note: this section is only required if you are using a debugger with the Feather Sense.
-![Feather Sense Underside](https://imgur.com/vvoSXZs.jpg)
+Note: this section is only required if you are using a debugger with the Feather Sense.
+
 1. Solder wires to the SWDIO and SCLK pads on the bottom of the Feather Sense.
+![Feather Sense Underside](https://imgur.com/vvoSXZs.jpg)
 ![Wires connected to SWDIO and SWCLK pins](https://imgur.com/IpdcdcC.jpg)
 2. Connect the SWDIO and SWCLK wires to the SWIO and CLK pins on the breakout board, respectively.
 3. Connect the Feather Sense 3V and Gnd pins to the SWD breakout board Vref and GND pins, respectively.
@@ -32,8 +33,11 @@ You may encounter python prerequisite issues. Ensure you have python 3.5+ instal
 4. In the Platform IO view, under "PROJECT TASKS", select the correct environment for your board: adafruit_feather_nrf52840 for the Feather Express, adafruit_feather_nrf52840_sense for the Feather Sense.
 5. Click "Build"
 6. Click "Upload"
-### Note: subsequent uploads require you to first manually re-enter the bootloader, by double pressing the board's Reset buton
-### If you are not using a debugger, you are done. Development can begin. If you are using a debugger, continue.
+
+Note: subsequent uploads require you to first manually re-enter the bootloader, by double pressing the board's Reset buton
+
+If you are not using a debugger, you are done. Development can begin. If you are using a debugger, continue.
+
 7. In the Platform IO view, under "QUICK ACCESS", click "Start Debugging"
 
 If you are using a debugger other than a J-Link EDI Mini, some fiddling may be required in 
