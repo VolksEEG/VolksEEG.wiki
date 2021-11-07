@@ -18,7 +18,7 @@ Each sample set has a sequence of triplets as follows:
 
 For 32 channels, required bandwidth at 512 samples per second:
 34 triplets x 3 bytes/triplet = 102 bytes per sample set.
-102*512 = 52,224 bytes/second = 41,7792 bits/sec
+102*512 = 52,224 bytes/second = 417,792 bits/sec
 
 My understanding is that serial over USB can support at least 1Mbps (and often much more), so we should be good.
 
