@@ -40,6 +40,6 @@ If you are not using a debugger, you are done. Development can begin. If you are
 
 7. In the Platform IO view, under "QUICK ACCESS", click "Start Debugging"
 
-If you are using a debugger other than a J-Link EDI Mini, some fiddling may be required in 
-
 ![Programming Steps](https://imgur.com/L5UCWXy.png)
+
+If you are using a debugger other than a J-Link EDU Mini, some fiddling may be required in the platformio.ini file in order to set up the project for your debugger.
