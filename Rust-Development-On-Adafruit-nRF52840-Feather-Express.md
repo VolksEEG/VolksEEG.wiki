@@ -23,13 +23,13 @@ Software Installed:
 - [Docker](https://docs.docker.com/engine/install/ubuntu/)
 
 Workstation:
-![Workstation](IMG_20211206_190750826.jpg)
+![Workstation](https://github.com/alancohen/EEG/blob/main/Images/rust-adafruit-feather-express-workstation.jpg)
 
 Board with J-Link, powered up:
-![Board](IMG_20211206_190835901.jpg)
+![Board](https://github.com/alancohen/EEG/blob/main/Images/rust-adafruit-feather-express-board-jlink.jpg)
 
 Closeup of board, powered down:
-![Closeup](IMG_20211206_190936476.jpg)
+![Closeup](https://github.com/alancohen/EEG/blob/main/Images/rust-adafruit-feather-express-board.jpg)
 
 ## Software Checks
 
