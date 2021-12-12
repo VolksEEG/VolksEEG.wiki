@@ -1,3 +1,5 @@
+This page shows how to do Rust development on a new Adafruit Feather nRF52840 Express under Ubuntu 20.04, using the initial prototype application. Development takes place under VS Code running in a container. Once the board has been flashed with the application, it runs as a serial echo-server. This proves out the development environment and device USB path.
+
 # Setup
 
 ## Hardware
