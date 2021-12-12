@@ -1,8 +1,9 @@
 This page shows how to do Rust development on a new Adafruit Feather nRF52840 Express under Ubuntu 20.04, using the initial prototype application. Development takes place under VS Code running in a container. Once the board has been flashed with the application, it runs as a serial echo-server. This proves out the development environment and device USB path.
 
 Credits:
-- [Kevin Nause](https://github.com/Nauscar): Initial VS Code/Docker/Rust/RTIC example at [Nauscar/nrf52-fw-demo](https://github.com/Nauscar/nrf52-fw-demo)
-- [Graham Long](https://github.com/longevity-software): Initial echo-server application at [VolksEEG/eeg-device-firmware/pull/2](https://github.com/VolksEEG/eeg-device-firmware/pull/2)
+- [Harry Brown](https://github.com/harry-brown): Guide for VS Code/PlatformIO at [Feather Setup Guide](https://github.com/VolksEEG/VolksEEG/wiki/Feather-Setup-Guide).
+- [Kevin Nause](https://github.com/Nauscar): Initial VS Code/Docker/Rust/RTIC example at [Nauscar/nrf52-fw-demo](https://github.com/Nauscar/nrf52-fw-demo).
+- [Graham Long](https://github.com/longevity-software): Initial echo-server application at [VolksEEG/eeg-device-firmware/pull/2](https://github.com/VolksEEG/eeg-device-firmware/pull/2).
 
 # Setup
 
