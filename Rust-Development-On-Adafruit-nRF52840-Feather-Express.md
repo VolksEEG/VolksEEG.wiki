@@ -555,6 +555,8 @@ Semihosting must be enabled in OpenOCD, with the `mon arm semihosting enable` co
   semihosting is enabled
 ```
 
+If you forget to enable semihosting, the debugger will break at `__c_m_sh_syscall@0x00003cee (Unknown Source:0)`. You can enable semihosting at that point and continue.
+
 TERMINAL gdb-server output:
 ```
 [2021-12-11T22:01:07.831Z] SERVER CONSOLE DEBUG: onBackendConnect: gdb-server session connected. You can switch to "DEBUG CONSOLE" to see GDB interactions.
