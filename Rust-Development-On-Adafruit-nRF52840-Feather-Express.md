@@ -23,13 +23,13 @@ Software Installed:
 - [Docker](https://docs.docker.com/engine/install/ubuntu/)
 
 Workstation:
-![Workstation](https://github.com/alancohen/EEG/blob/main/Images/rust-adafruit-feather-express-workstation.jpg)
+![Workstation](https://github.com/VolksEEG/VolksEEG/blob/main/Images/rust-adafruit-feather-express-workstation.jpg)
 
 Board with J-Link, powered up:
-![Board](https://github.com/alancohen/EEG/blob/main/Images/rust-adafruit-feather-express-board-jlink.jpg)
+![Board](https://github.com/VolksEEG/VolksEEG/blob/main/Images/rust-adafruit-feather-express-board-jlink.jpg)
 
 Closeup of board, powered down:
-![Closeup](https://github.com/alancohen/EEG/blob/main/Images/rust-adafruit-feather-express-board.jpg)
+![Closeup](https://github.com/VolksEEG/VolksEEG/blob/main/Images/rust-adafruit-feather-express-board.jpg)
 
 ## Software Checks
 
