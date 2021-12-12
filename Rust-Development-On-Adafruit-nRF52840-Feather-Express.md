@@ -516,7 +516,7 @@ CTRL-A Z for help | 115200 8N1 | NOR | Minicom 2.7.1 | VT102 | Offline | ttyACM0
 
 ### Semihosting Output
 
-Semihosting directs output to the host debug serial output, in this case the OpenOCD terminal,  via the `hprintln!` macro (see [Semihosting - The Embedded Rust Book](https://docs.rust-embedded.org/book/start/semihosting.html)).
+Semihosting sends output over the debugger connection to the host debug serial output, in this case over the J-Link to the OpenOCD terminal,  via the `hprintln!` macro (see [Semihosting - The Embedded Rust Book](https://docs.rust-embedded.org/book/start/semihosting.html)). This allows you to print debug messages without using the board's USB connection.
 
 Changes:
 ```
