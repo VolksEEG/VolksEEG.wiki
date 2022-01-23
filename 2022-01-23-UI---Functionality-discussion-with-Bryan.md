@@ -129,8 +129,7 @@ Live recording: will still advance by page (not by second / ...)
 Questions:
 
 - what does it look like live?
-- Recorded file is recorded 'in the format in which it was recorded by the tech'
-  - 
+- File is recorded 'in the format in which it was recorded by the tech'
 - Could decide to always recorded with defaults, and data itself is recorded the same way each time
 - Records 
 Tech is anticipating what the doctor would do
@@ -186,7 +185,6 @@ Not used with wifi: policy
 Next steps:
 - figure out architecture
 - figure out MVP that respects that architecture (don't throw away work)
-- 
 
 This is where companies disagree
 when montage is switched
