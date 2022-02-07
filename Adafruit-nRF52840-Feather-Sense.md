@@ -2,19 +2,25 @@ Board info is [Here](https://www.adafruit.com/product/4062).
 
 # USB Serial Port Quirks
 
-The following are true when developing under Arduino from a Windows 10 PC.
+The following are true when developing under Arduino from a Windows 10 PC. Serial COM#s can be seen in Device Manager.
 
-##Flashing Software to the Feather 
-1. If flashing via the USB serial port, you must double-push the Feather's reset button to activate its bootloader. At this point the Feather will appear on your computer as a serial port (you can see the COM# in Device Manager). Then flash the Feather using Arduino or PlatformIO IDE.
+## Flashing Software to the Feather 
+1. If flashing via the USB serial port, you must first double-push the Feather's reset button to activate its bootloader. At this point the Feather will appear on your computer as a serial port (you can see the COM# in Device Manager). Then flash the Feather using Arduino or PlatformIO IDE.
 1. Once the flash is complete, the serial port is no longer seen by the PC. This can be confirmed in Device Manager. 
 
-#Using the USB Serial Port for Communications (i.e., not for Flashing Software)
-he assigned serial port might change after flashing, the new COM# can also be seen in Device Manager.
-2. Once an a
+## Using the USB Serial Port for Communications (i.e., not for Flashing Software)
+1. The USB serial port will not be recognized by the PC by default. It will be recognized once the firmware executes Serial.begin().
+1. The serial port COM# assigned after executing Serial.begin() might be different than the COM# assigned after double-tapping reset for Flashing, see above.
+1. PlatformIO should be configured as per the instructions [here](https://community.platformio.org/t/adafruit-feather-nrf52840-sense-upload-issue/22845/2).
 
-The USB serial port works properly for _programming_ the Feather from Platformio, but once the program uploads that port becomes useless for sending serial data from the MCU back to the computer. Instead, we can use the Feather's hardware serial port and a USB-to-serial adapter on the PC side. I'm using the _DSD TECH SH-U09C5 USB to TTL [sic] UART Converter Cable_ that has selectable UART voltage - this is set to 3.3 for the Feather. Use the RX and TX pins on the Feather board (to TX and RX, respectively, on the adapter), and tie adapter and Feather grounds together. I didn't connect the Feather's power pin to the adapter power pin as I'm not sure what the adapter's power pin does (input or output) but it works fine - I assume the dongle is powered by USB.
+# Interfacing to the Feather's Hardware Serial Port
+In addition to the Feather's USB serial port, it has a hardware serial port. This can be used with a USB-to-serial adapter on the PC side. I'm using the _DSD TECH SH-U09C5 USB to TTL [sic] UART Converter Cable_ that has selectable UART voltage - this is set to 3.3 for the Feather. Use the RX and TX pins on the Feather board (to TX and RX, respectively, on the adapter), and tie adapter and Feather grounds together. I didn't connect the Feather's power pin to the adapter power pin as I'm not sure what the adapter's power pin does (input or output) but it works fine - I assume the dongle is powered by USB.
 
 Any serial terminal software can be used on the PC side, I use PuTTY. 
+
+Maximum baud setting was found to be 460800 (that's an unusual but semi-official rate).
+
+For some reason, I've found this serial port to have a low bandwidth, on the order of 10kbps - I'm not sure why so slow, because it's a hardware port (i.e., UART). It might be the adapter I'm using on the PC side.
 
 # SD Card
 I added [this](https://www.adafruit.com/product/254) Adafruit SD card breakout board to the Feather, as follows:
