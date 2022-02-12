@@ -28,6 +28,11 @@ The fix is simple: after Serial.begin(), test for a valid serial connection unti
 
 The application will wait until PuTTY is connected before printing to its port, and all will be well.
 
+## Using the Feather serial port with C#
+At least in windows, you need to add a couple of statements after opening the port:
+            <p>_port.Open();_
+            <p>_port.DtrEnable = true;    // Enables data-terminal-ready_
+            <p>_port.RtsEnable = true;    // Enables request-to-send_
 
 # Interfacing to the Feather's Hardware Serial Port
 In addition to the Feather's USB serial port, it has a hardware serial port. This can be used with a USB-to-serial adapter on the PC side. I'm using the _DSD TECH SH-U09C5 USB to TTL [sic] UART Converter Cable_ that has selectable UART voltage - this is set to 3.3 for the Feather. Use the RX and TX pins on the Feather board (to TX and RX, respectively, on the adapter), and tie adapter and Feather grounds together. I didn't connect the Feather's power pin to the adapter power pin as I'm not sure what the adapter's power pin does (input or output) but it works fine - I assume the dongle is powered by USB.
