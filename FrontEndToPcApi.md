@@ -102,16 +102,10 @@ These bits **shall** communicate status information between the two connected sy
         <td>0</td>
         <td>0</td>
         <td>0</td>
-        <td>Acknowledge ID</td>
-        <td>Connection Request</td>
+        <td>0</td>
+        <td>0</td>
     </tr>
 </table>
-
-#### Bit 1 - Acknowledge ID
-If this bit is set then this **shall** indicate to the recieving system that all packets up to and including the one with the ID Number specified by the ID Acknowledge Byte has been received by the connected system.
-
-#### Bit 0 - Connection Request
-If this bit is set then this **shall** indicate to the receiving system that a connection request is being attempted, See _Establishing a connection section below_.
 
 ### Command Group
 This byte indicates the group which the following command byte belongs to, it may be one of the following values: 
@@ -183,16 +177,51 @@ This byte indicates the group which the following command byte belongs to, it ma
 This byte indicates the specific command within the command group, _TBD_
 
 ### ID Number
-Each packet sent from a system must contain an ID Number
+Each packet sent from a system **shall** contain an ID Number, upon initialisation each system **shall** set their ID to 0 and increment the value with each packet sent to the connected system. 
 
 ### ID Acknowledge
+The ID Acknowledge byte **shall** indicate what the ID of the most recently received packet.
+
+This value **shall** only be increased if the received packet has an ID which is one value greater than the previous ID Acknowledge value.
 
 ### Payload Length
+These 16 bits **shall** inform the recieving system how many bytes are in the payload with this packet.
 
 ### Checksum
+These 16 bits **shall** hold the checksum of the following fields:
+<ul>
+    <li>Protocol Version</li>
+    <li>Packet Status Bits</li>
+    <li>Command Group</li>
+    <li>Command</li>
+    <li>ID Number</li>
+    <li>ID Acknowledge</li>
+    <li>Payload Length Bytes</li>
+    <li>All Paybload Bytes</li>
+</ul>
+
+_NOTE - Checksum algorithm TBD_
 
 ### Optional Payload
 This payload **shall** be the length indicated by the payload length field and **shall** contain data relevant to the specified command.
 
-## Estabilishing a connection
+## Error Handling
+The following error scenarios are foreseeable:
 
+<table>
+    <tr>
+        <th>Scenario</th>
+        <th>Response</th>
+    </tr>
+    <tr>
+        <td>Checksum of a recieved packet is not correct.</td>
+        <td rowspan="2">Send an Acknowledge Command Group command with the ID Acknowledge value set to the last valid ID Number recieved.</td>
+    </tr>
+    <tr>
+        <td>The ID Number of a received packet is not one higher that the last received packet.</td>
+    </tr>
+    <tr>
+        <td>The protocol version of a packet does not match the version of the protocol implemented by the recieving system.</td>
+        <td>The remainder of the packet should be ignored until a new Synchronisation Word is received.</td>
+    </tr>
+</table>
