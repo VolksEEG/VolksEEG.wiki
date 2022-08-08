@@ -148,18 +148,6 @@ This byte indicates the group which the following command byte belongs to, it ma
         <td>Commands in this group are used to query information from the receiving system.</td>
     </tr>
     <tr>
-        <td>Query Response</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
-        <td>1</td>
-        <td>Commands in this group are responses to queried information</td>
-    </tr>
-    <tr>
         <td>Write</td>
         <td>0</td>
         <td>0</td>
@@ -174,7 +162,121 @@ This byte indicates the group which the following command byte belongs to, it ma
 </table>
 
 ### Command
-This byte indicates the specific command within the command group, _TBD_
+This byte indicates the specific command within the command group as defined in the table below:
+
+<table>
+    <tr>
+        <th>Command</th>
+        <th>Bit 7</th>
+        <th>Bit 6</th>
+        <th>Bit 5</th>
+        <th>Bit 4</th>
+        <th>Bit 3</th>
+        <th>Bit 2</th>
+        <th>Bit 1</th>
+        <th>Bit 0</th>
+        <th>Description</th>
+        <th>Payload</th>
+        <th>Acknowledge Group</th>
+        <th>Query Group</th>
+        <th>Write Group</th>
+    </tr>
+    <tr>
+        <td>Acknowledge</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>This command is only used to acknowledge an ID Number without any other side effects.</td>
+        <td>None</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>EEG Data Mode</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>This command is used to Query or Set the EEG Data Mode.</td>
+        <td>See EEG Data Mode Payload Section below.</td>
+        <td>No</td>
+        <td>Yes</td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td>EEG Data Values</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>This command is used to Write EEG Data to the PC, to be displayed to the user.</td>
+        <td>See EEG Data Payload Section below.</td>
+        <td>No</td>
+        <td>No</td>
+        <td>Yes</td>
+    </tr>
+</table>
+
+#### EEG Data Mode Payload
+The EEG Data Mode payload **shall** be a single byte with one of the following values.
+
+<table>
+    <tr>
+        <th>Mode</th>
+        <th>Bit 7</th>
+        <th>Bit 6</th>
+        <th>Bit 5</th>
+        <th>Bit 4</th>
+        <th>Bit 3</th>
+        <th>Bit 2</th>
+        <th>Bit 1</th>
+        <th>Bit 0</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>EEG Data Capture Disabled</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>In this mode EEG Data is not being captured.</td>
+    </tr>
+    <tr>
+        <td>EEG Data Capture Enabled</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>In this mode EEG Data is being captured.</td>
+    </tr>
+</table>
+
+#### EEG Data Payload
+The EEG Data payload **shall** contain EEG Data in the following format.
+
+_TBD._
 
 ### ID Number
 Each packet sent from a system **shall** contain an ID Number, upon initialisation each system **shall** set their ID to 0 and increment the value with each packet sent to the connected system. 
