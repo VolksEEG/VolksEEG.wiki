@@ -8,6 +8,12 @@ This Wiki details all communications between the PC and EEG Front End, including
 * Control requests.
 ## API Documentation
 The following documentation, outlines the Front End to PC API Version **0.1**.
+
+### Packet transmision
+This document describes a bidirectional peer-to-peer communication protocol, where each side of the communication link can send a packet at any point in time to the other, packets are acknowledged using the built in ID Numbers, either as part of the next packet, or as part of a dedicated acknowledge packet.
+
+A query command from one end of the communications link shall be responded to by means of a write command from the recieving end of the link e.g. A request to query the EEG Data Mode from the PC to the front end, will result in a command from the front end to the PC, to write the EEG Data Mode to the front ends current mode.
+
 ### Packet Structure
 Each Packet **shall** be constructed as follows.
 
@@ -88,6 +94,31 @@ Each Packet **shall** be constructed as follows.
         <td>1</td>
         <td>0</td>
         <td>0</td>
+    </tr>
+</table>
+
+This document describes Version 0.1 which would be sent as 0x01.
+
+<table>
+    <tr>
+        <th>Bit 7</th>
+        <th>Bit 6</th>
+        <th>Bit 5</th>
+        <th>Bit 4</th>
+        <th>Bit 3</th>
+        <th>Bit 2</th>
+        <th>Bit 1</th>
+        <th>Bit 0</th>
+    </tr>
+    <tr>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
     </tr>
 </table>
 
