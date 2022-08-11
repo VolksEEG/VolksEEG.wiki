@@ -123,6 +123,41 @@ This byte indicates the group which the following command byte belongs to, it ma
         <td>0</td>
         <td>Commands in this group are used to write information to the receiving system.</td>
     </tr>
+    <tr>
+        <td>- -</td>
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+        <td>Undefined group for future use.</td>
+    </tr>
+    <tr>
+        <td>- -</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>Undefined group for future use.</td>
+    </tr>
+    <tr>
+        <td>- -</td>
+        <td>1</td>
+        <td>0</td>
+        <td>1</td>
+        <td>Undefined group for future use.</td>
+    </tr>
+    <tr>
+        <td>- -</td>
+        <td>1</td>
+        <td>1</td>
+        <td>0</td>
+        <td>Undefined group for future use.</td>
+    </tr>
+    <tr>
+        <td>- -</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>Undefined group for future use.</td>
+    </tr>
 </table>
 
 ### Command
@@ -228,7 +263,48 @@ The EEG Data Mode payload **shall** be a single byte with one of the following v
 #### EEG Data Payload
 The EEG Data payload **shall** contain EEG Data in the following format.
 
-_TBD._
+<table>
+    <tr>
+        <th>Byte Offset</th>
+        <th>Length (Bytes)</th>
+        <th>Data</th>
+    </tr>
+    <tr>
+        <td>0</td>
+        <td>1</td>
+        <td>Number of channels of data being transmitted</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>1</td>
+        <td>Number of samples per channel</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>(Number of channels * Number of samples per channel) + 1</td>
+        <td>series of channel data blocks as defined below</td>
+    </tr>
+</table>
+
+##### Channel data block
+
+<table>
+    <tr>
+        <th>Byte Offset</th>
+        <th>length (Bytes)</th>
+        <th>data</th>
+    </tr>
+    <tr>
+        <td>0</td>
+        <td>1</td>
+        <td>Channel idenfifier (Starting at 0)</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>2 * Number of samples per channel</td>
+        <td>signed 16 bit channel sample values</td>
+    </tr>
+</table>
 
 ### ID Number
 Each packet sent from a system **shall** contain an ID Number, upon initialisation each system **shall** set their ID to 0 and increment the value with each packet sent to the connected system. 
