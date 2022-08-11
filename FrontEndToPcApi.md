@@ -14,39 +14,49 @@ Each Packet **shall** be constructed as follows.
 <table>
   <tr>
     <th>Offset</th>
-    <th>Even Bytes</th>
-    <th>Odd Bytes</th>
+    <th>Bit 15</th>
+    <th>Bit 14</th>
+    <th>Bit 13</th>
+    <th>Bit 12</th>
+    <th>Bit 11</th>
+    <th>Bit 10</th>
+    <th>Bit 9</th>
+    <th>Bit 8</th>
+    <th>Bit 7</th>
+    <th>Bit 6</th>
+    <th>Bit 5</th>
+    <th>Bit 4</th>
+    <th>Bit 3</th>
+    <th>Bit 2</th>
+    <th>Bit 1</th>
+    <th>Bit 0</th>
   </tr>
   <tr>
     <td>0</td>
-    <td colspan="2">Synchronisation Word</td>
+    <td colspan="16">Synchronisation Word</td>
   </tr>
   <tr>
     <td>2</td>
-    <td>Protocol Version</td>
-    <td>Packet Status Bits</td>
+    <td colspan="8">Protocol Version</td>
+    <td colspan="3">Command Group</td>
+    <td colspan="5">Command</td>
   </tr>
   <tr>
     <td>4</td>
-    <td>Command Group</td>
-    <td>Command</td>
+    <td colspan="8">ID Number</td>
+    <td colspan="8">ID Acknowledge</td>
   </tr>
   <tr>
     <td>6</td>
-    <td>ID Number</td>
-    <td>ID Acknowledge</td>
+    <td colspan="16">Payload Length</td>
   </tr>
   <tr>
     <td>8</td>
-    <td colspan="2">Payload Length</td>
-  </tr>
-  <tr>
-    <td>10</td>
-    <td colspan="2">Checksum</td>
+    <td colspan="16">Checksum</td>
   </tr>
   <tr>
     <td>12</td>
-    <td colspan="2">Optional Payload...</td>
+    <td colspan="16">Optional Payload...</td>
   </tr>
 </table>
 
@@ -81,32 +91,6 @@ Each Packet **shall** be constructed as follows.
     </tr>
 </table>
 
-### Packet Status Bits
-These bits **shall** communicate status information between the two connected systems as defined in the table below.
-
-<table>
-    <tr>
-        <th>Bit 7</th>
-        <th>Bit 6</th>
-        <th>Bit 5</th>
-        <th>Bit 4</th>
-        <th>Bit 3</th>
-        <th>Bit 2</th>
-        <th>Bit 1</th>
-        <th>Bit 0</th>
-    </tr>
-    <tr>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
-    </tr>
-</table>
-
 ### Command Group
 This byte indicates the group which the following command byte belongs to, it may be one of the following values: 
 
@@ -116,20 +100,10 @@ This byte indicates the group which the following command byte belongs to, it ma
         <th>Bit 7</th>
         <th>Bit 6</th>
         <th>Bit 5</th>
-        <th>Bit 4</th>
-        <th>Bit 3</th>
-        <th>Bit 2</th>
-        <th>Bit 1</th>
-        <th>Bit 0</th>
         <th>Description</th>
     </tr>
     <tr>
         <td>Acknowledge</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
         <td>0</td>
         <td>0</td>
         <td>0</td>
@@ -139,21 +113,11 @@ This byte indicates the group which the following command byte belongs to, it ma
         <td>Query</td>
         <td>0</td>
         <td>0</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
         <td>1</td>
         <td>Commands in this group are used to query information from the receiving system.</td>
     </tr>
     <tr>
         <td>Write</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
         <td>0</td>
         <td>1</td>
         <td>0</td>
@@ -167,9 +131,6 @@ This byte indicates the specific command within the command group as defined in 
 <table>
     <tr>
         <th>Command</th>
-        <th>Bit 7</th>
-        <th>Bit 6</th>
-        <th>Bit 5</th>
         <th>Bit 4</th>
         <th>Bit 3</th>
         <th>Bit 2</th>
@@ -188,9 +149,6 @@ This byte indicates the specific command within the command group as defined in 
         <td>0</td>
         <td>0</td>
         <td>0</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
         <td>This command is only used to acknowledge an ID Number without any other side effects.</td>
         <td>None</td>
         <td>Yes</td>
@@ -199,9 +157,6 @@ This byte indicates the specific command within the command group as defined in 
     </tr>
     <tr>
         <td>EEG Data Mode</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
         <td>0</td>
         <td>0</td>
         <td>0</td>
@@ -215,9 +170,6 @@ This byte indicates the specific command within the command group as defined in 
     </tr>
     <tr>
         <td>EEG Data Values</td>
-        <td>0</td>
-        <td>0</td>
-        <td>0</td>
         <td>0</td>
         <td>0</td>
         <td>0</td>
