@@ -54,14 +54,11 @@ Each Packet **shall** be constructed as follows.
   </tr>
   <tr>
     <td>6</td>
-    <td colspan="16">Payload Length</td>
+    <td colspan="8">Payload Length</td>
+    <td colspan="8">Checksum</td>
   </tr>
   <tr>
     <td>8</td>
-    <td colspan="16">Checksum</td>
-  </tr>
-  <tr>
-    <td>12</td>
     <td colspan="16">Optional Payload...</td>
   </tr>
 </table>
@@ -346,10 +343,10 @@ The ID Acknowledge byte **shall** indicate what the ID of the most recently rece
 This value **shall** only be increased if the received packet has an ID which is one value greater than the previous ID Acknowledge value.
 
 ### Payload Length
-These 16 bits **shall** inform the recieving system how many bytes are in the payload with this packet.
+These 8 bits **shall** inform the recieving system how many bytes are in the payload with this packet.
 
 ### Checksum
-These 16 bits **shall** hold the checksum of the following fields:
+These 8 bits **shall** hold the checksum of the following fields:
 <ul>
     <li>Protocol Version</li>
     <li>Packet Status Bits</li>
