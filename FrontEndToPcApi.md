@@ -383,3 +383,14 @@ The following error scenarios are foreseeable:
         <td>The remainder of the packet should be ignored until a new Synchronisation Word is received.</td>
     </tr>
 </table>
+
+
+# Comments from review meeting
+<ul>
+    <li>Fail fast and loud.</li>
+    <li>Infer number of channels from the number of samples per channel and payload length.</li>
+    <li>Logging on the front end. - to SD Card?</li>
+    <li>Mark which commands are to be implemented by each side.</li>
+    <li>Write up a sequence - commands to be sent from each side.</li>
+    <li>Nack command.</li>
+</ul>
