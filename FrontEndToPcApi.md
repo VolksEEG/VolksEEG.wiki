@@ -201,9 +201,6 @@ This byte indicates the specific command within the command group as defined in 
         <th>Bit 0</th>
         <th>Description</th>
         <th>Payload</th>
-        <th>Acknowledge Group</th>
-        <th>Query Group</th>
-        <th>Write Group</th>
     </tr>
     <tr>
         <td>Acknowledge</td>
@@ -214,9 +211,16 @@ This byte indicates the specific command within the command group as defined in 
         <td>0</td>
         <td>This command is only used to acknowledge an ID Number without any other side effects.</td>
         <td>None</td>
-        <td>Yes</td>
-        <td>No</td>
-        <td>No</td>
+    </tr>
+    <tr>
+        <td>Not Acknowledge</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>This command is only used to indicate that the message with the ID Number in the payload was not valid and therefore was not acknowledged.</td>
+        <td>Nacked ID</td>
     </tr>
     <tr>
         <td>EEG Data Mode</td>
@@ -227,9 +231,6 @@ This byte indicates the specific command within the command group as defined in 
         <td>1</td>
         <td>This command is used to Query or Set the EEG Data Mode.</td>
         <td>See EEG Data Mode Payload Section below.</td>
-        <td>No</td>
-        <td>Yes</td>
-        <td>Yes</td>
     </tr>
     <tr>
         <td>EEG Data Values</td>
@@ -240,9 +241,6 @@ This byte indicates the specific command within the command group as defined in 
         <td>0</td>
         <td>This command is used to Write EEG Data to the PC, to be displayed to the user.</td>
         <td>See EEG Data Payload Section below.</td>
-        <td>No</td>
-        <td>No</td>
-        <td>Yes</td>
     </tr>
 </table>
 
@@ -300,37 +298,75 @@ The EEG Data payload **shall** contain EEG Data in the following format.
     <tr>
         <td>0</td>
         <td>1</td>
-        <td>Number of channels of data being transmitted</td>
-    </tr>
-    <tr>
-        <td>1</td>
-        <td>1</td>
         <td>Number of samples per channel</td>
     </tr>
     <tr>
-        <td>2</td>
-        <td>(Number of channels * Number of samples per channel) + 1</td>
-        <td>series of channel data blocks as defined below</td>
+        <td>1</td>
+        <td>Number of samples per channel * 2</td>
+        <td>All channel data for channel 1 as signed 16 bit values representing a number of microvolts</td>
+    </tr>
+    <tr>
+        <td>1 + (Number of samples per channel * 2 * (n+1))</td>
+        <td>Number of samples per channel * 2</td>
+        <td>All channel data for channel n as signed 16 bit values representing a number of microvolts</td>
     </tr>
 </table>
 
-##### Channel data block
+Given the payload length, which is known, and the number of samples per channel, the number of channels can be calculated as (payload length - (2 * number of samples per channel)).
+
+### Command implementation
+Each command can be implemented by either side of the connection, the table below defines the commands which must be understood by each side:
 
 <table>
     <tr>
-        <th>Byte Offset</th>
-        <th>length (Bytes)</th>
-        <th>data</th>
+        <th rowspan="2">Command</th>
+        <th colspan="2">Acknowledge Understood By</th>
+        <th colspan="2">Query Understood By</th>
+        <th colspan="2">Write Understood By</th>
     </tr>
     <tr>
-        <td>0</td>
-        <td>1</td>
-        <td>Channel idenfifier (Starting at 0)</td>
+        <th>Front End</th>
+        <th>PC</th>
+        <th>Front End</th>
+        <th>PC</th>
+        <th>Front End</th>
+        <th>PC</th>
     </tr>
     <tr>
-        <td>1</td>
-        <td>2 * Number of samples per channel</td>
-        <td>signed 16 bit channel sample values</td>
+        <td>Acknowledge</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>Not Acknowledge</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>EEG Data Mode</td>
+        <td></td>
+        <td></td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>EEG Data Values</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>Yes</td>
     </tr>
 </table>
 
@@ -362,6 +398,16 @@ _NOTE - Checksum algorithm TBD_
 
 ### Optional Payload
 This payload **shall** be the length indicated by the payload length field and **shall** contain data relevant to the specified command.
+
+## Normal use sequence diagram
+
+```mermaid
+graph TD;
+    A-->B;
+    A-->C;
+    B-->D;
+    C-->D;
+```
 
 ## Error Handling
 The following error scenarios are foreseeable:
