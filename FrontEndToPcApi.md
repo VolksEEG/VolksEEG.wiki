@@ -399,14 +399,65 @@ _NOTE - Checksum algorithm TBD_
 ### Optional Payload
 This payload **shall** be the length indicated by the payload length field and **shall** contain data relevant to the specified command.
 
-## Normal use sequence diagram
+## Sequence diagrams
+
+Note that in these sequence diagrams ID values from the PC are prefixed with PC- and ID values from the Front End are prefixed with FE- to make it easier to link IDs with acknowledgements of the same ID.
 
 ```mermaid
-graph TD;
-    A-->B;
-    A-->C;
-    B-->D;
-    C-->D;
+sequenceDiagram
+    participant PC
+    participant Front End
+    PC->>Front End: Write EEG Data Mode to EEG Data Capture Enabled.
+    note right of PC: (ID = PC-0, Ack = FE-255)
+    
+    Front End->>PC: Write EEG Data Values for 4 samples
+    note left of Front End: (ID = FE-0, Ack = PC-0)
+
+    PC->>Front End: Acknowledge
+    note right of PC: (ID = PC-1, Ack = FE-0)
+
+    Front End->>PC: Write EEG Data Values for 2 samples 
+    note left of Front End: (ID = FE-1, Ack = PC-1)
+
+    PC->>Front End: Acknowledge
+    note right of PC: (ID = PC-2, Ack = FE-1)
+
+    note over PC,Front End: The following EEG Data values fails for some reason.
+
+    Front End-xPC: Write EEG Data Values for 2 samples 
+    note left of Front End: (ID = FE-2, Ack = PC-2)
+    
+    note over PC,Front End: The front end continues sending the next EEG Values.
+
+    Front End->>PC: Write EEG Data Values for 3 samples 
+    note left of Front End: (ID = FE-3, Ack = PC-2)
+
+    note over PC,Front End: PC recieves ID FE-3 when it was expecting FE-2.
+    
+    note over PC,Front End: PC sends acknowledge to the last valid message ID it received.
+    
+    PC->>Front End: Acknowledge
+    note right of PC: (ID = PC-3, Ack = FE-1)
+
+    note over PC,Front End: Front end knows it has unsent messages since FE-1 so resends them.
+    
+    Front End->>PC: Resend Write EEG Data Values for 2 samples 
+    note left of Front End: (ID = FE-2, Ack = PC-3)
+    
+    PC->>Front End: Acknowledge
+    note right of PC: (ID = PC-4, Ack = FE-2)
+
+    Front End->>PC: Resend Write EEG Data Values for 3 samples 
+    note left of Front End: (ID = FE-3, Ack = PC-4)
+
+    PC->>Front End: Acknowledge
+    note right of PC: (ID = PC-5, Ack = FE-3)
+
+    PC->>Front End: Write EEG Data Mode to EEG Data Capture Disabled
+    note right of PC: (ID = PC-6, Ack = FE-3)
+    
+    Front End->>PC: Acknowledge
+    note left of Front End: (ID = FE-4, Ack = PC-6)
 ```
 
 ## Error Handling
