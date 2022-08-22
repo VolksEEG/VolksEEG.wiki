@@ -44,8 +44,7 @@ Each Packet **shall** be constructed as follows.
   <tr>
     <td>2</td>
     <td colspan="8">Protocol Version</td>
-    <td colspan="3">Command Group</td>
-    <td colspan="5">Command</td>
+    <td colspan="8">Payload Length</td>
   </tr>
   <tr>
     <td>4</td>
@@ -54,12 +53,8 @@ Each Packet **shall** be constructed as follows.
   </tr>
   <tr>
     <td>6</td>
-    <td colspan="8">Payload Length</td>
     <td colspan="8">Checksum</td>
-  </tr>
-  <tr>
-    <td>8</td>
-    <td colspan="16">Optional Payload...</td>
+    <td colspan="8">Payload</td>
   </tr>
 </table>
 
@@ -119,7 +114,55 @@ This document describes Version 0.1 which would be sent as 0x01.
     </tr>
 </table>
 
-### Command Group
+### Payload Length
+These 8 bits **shall** inform the recieving system how many bytes are in the payload with this packet.
+
+### ID Number
+Each packet sent from a system **shall** contain an ID Number, upon initialisation each system **shall** set their ID to 0 and increment the value with each packet sent to the connected system. 
+
+### ID Acknowledge
+The ID Acknowledge byte **shall** indicate what the ID of the most recently received packet.
+
+This value **shall** only be increased if the received packet has an ID which is one value greater than the previous ID Acknowledge value.
+
+### Checksum
+These 8 bits **shall** hold the checksum of the following fields:
+<ul>
+    <li>Protocol Version</li>
+    <li>ID Number</li>
+    <li>ID Acknowledge</li>
+    <li>Payload Length Bytes</li>
+    <li>All Paybload Bytes</li>
+</ul>
+
+_NOTE - Checksum algorithm TBD_
+
+### Payload
+The payload shall consist of at minimum a single byte which contains the command associated with the payload as defined in the table below:
+
+
+<table>
+    <tr>
+        <th>Bit 7</th>
+        <th>Bit 6</th>
+        <th>Bit 5</th>
+        <th>Bit 4</th>
+        <th>Bit 3</th>
+        <th>Bit 2</th>
+        <th>Bit 1</th>
+        <th>Bit 0</th>
+    </tr>
+    <tr>
+        <td colspan="3">Command Group</td>
+        <td colspan="5">Command</td>
+    </tr>
+    <tr>
+        <td colspan="8">Optional payload data</td>
+    </tr>
+</table>
+
+
+#### Command Group
 This byte indicates the group which the following command byte belongs to, it may be one of the following values: 
 
 <table>
@@ -188,7 +231,7 @@ This byte indicates the group which the following command byte belongs to, it ma
     </tr>
 </table>
 
-### Command
+#### Command
 This byte indicates the specific command within the command group as defined in the table below:
 
 <table>
@@ -200,7 +243,7 @@ This byte indicates the specific command within the command group as defined in 
         <th>Bit 1</th>
         <th>Bit 0</th>
         <th>Description</th>
-        <th>Payload</th>
+        <th>Payload data</th>
     </tr>
     <tr>
         <td>Acknowledge</td>
@@ -244,8 +287,8 @@ This byte indicates the specific command within the command group as defined in 
     </tr>
 </table>
 
-#### EEG Data Mode Payload
-The EEG Data Mode payload **shall** be a single byte with one of the following values.
+#### EEG Data Mode Payload data
+The EEG Data Mode payload data **shall** be a single byte with one of the following values.
 
 <table>
     <tr>
@@ -287,7 +330,7 @@ The EEG Data Mode payload **shall** be a single byte with one of the following v
 </table>
 
 #### EEG Data Payload
-The EEG Data payload **shall** contain EEG Data in the following format.
+The EEG Data payload data **shall** contain EEG Data in the following format.
 
 <table>
     <tr>
@@ -369,35 +412,6 @@ Each command can be implemented by either side of the connection, the table belo
         <td>Yes</td>
     </tr>
 </table>
-
-### ID Number
-Each packet sent from a system **shall** contain an ID Number, upon initialisation each system **shall** set their ID to 0 and increment the value with each packet sent to the connected system. 
-
-### ID Acknowledge
-The ID Acknowledge byte **shall** indicate what the ID of the most recently received packet.
-
-This value **shall** only be increased if the received packet has an ID which is one value greater than the previous ID Acknowledge value.
-
-### Payload Length
-These 8 bits **shall** inform the recieving system how many bytes are in the payload with this packet.
-
-### Checksum
-These 8 bits **shall** hold the checksum of the following fields:
-<ul>
-    <li>Protocol Version</li>
-    <li>Packet Status Bits</li>
-    <li>Command Group</li>
-    <li>Command</li>
-    <li>ID Number</li>
-    <li>ID Acknowledge</li>
-    <li>Payload Length Bytes</li>
-    <li>All Paybload Bytes</li>
-</ul>
-
-_NOTE - Checksum algorithm TBD_
-
-### Optional Payload
-This payload **shall** be the length indicated by the payload length field and **shall** contain data relevant to the specified command.
 
 ## Sequence diagrams
 
@@ -483,6 +497,7 @@ The following error scenarios are foreseeable:
 
 
 # Comments from review meeting
+### Initial Review meeting
 <ul>
     <li>Fail fast and loud.</li>
     <li>Infer number of channels from the number of samples per channel and payload length.</li>
@@ -490,4 +505,9 @@ The following error scenarios are foreseeable:
     <li>Mark which commands are to be implemented by each side.</li>
     <li>Write up a sequence - commands to be sent from each side.</li>
     <li>Nack command.</li>
+</ul>
+
+### Catch up meeting
+<ul>
+    <li>Commands could be separate from the main protocol to simplify implementation.</li>
 </ul>
