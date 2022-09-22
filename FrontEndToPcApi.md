@@ -137,7 +137,7 @@ These 8 bits **shall** hold the checksum of the following fields:
 
 _NOTE - Checksum algorithm TBD_
 
-### Checksum
+### Header Checksum
 These 8 bits **shall** hold the checksum of the following fields:
 <ul>
     <li>Protocol Version</li>
@@ -495,8 +495,11 @@ The following error scenarios are foreseeable:
         <th>Response</th>
     </tr>
     <tr>
-        <td>Checksum of a recieved packet is not correct.</td>
-        <td rowspan="2">Send an Acknowledge Command Group command with the ID Acknowledge value set to the last valid ID Number recieved.</td>
+        <td>Checksum of a recieved header is not correct.</td>
+        <td rowspan="3">Send an Acknowledge Command Group command with the ID Acknowledge value set to the last valid ID Number recieved.</td>
+    </tr>
+    <tr>
+        <td>Checksum of a recieved payload is not correct.</td>
     </tr>
     <tr>
         <td>The ID Number of a received packet is not one higher that the last received packet.</td>
