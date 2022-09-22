@@ -53,7 +53,11 @@ Each Packet **shall** be constructed as follows.
   </tr>
   <tr>
     <td>6</td>
-    <td colspan="8">Checksum</td>
+    <td colspan="8">Payload Checksum</td>
+    <td colspan="8">Header Checksum</td>
+  </tr>
+  <tr>
+    <td>8</td>
     <td colspan="8">Payload</td>
   </tr>
 </table>
@@ -125,6 +129,14 @@ The ID Acknowledge byte **shall** indicate what the ID of the most recently rece
 
 This value **shall** only be increased if the received packet has an ID which is one value greater than the previous ID Acknowledge value.
 
+### Payload Checksum
+These 8 bits **shall** hold the checksum of the following fields:
+<ul>
+    <li>All Paybload Bytes</li>
+</ul>
+
+_NOTE - Checksum algorithm TBD_
+
 ### Checksum
 These 8 bits **shall** hold the checksum of the following fields:
 <ul>
@@ -132,7 +144,7 @@ These 8 bits **shall** hold the checksum of the following fields:
     <li>ID Number</li>
     <li>ID Acknowledge</li>
     <li>Payload Length Bytes</li>
-    <li>All Paybload Bytes</li>
+    <li>Payload Checksum</li>
 </ul>
 
 _NOTE - Checksum algorithm TBD_
@@ -510,4 +522,9 @@ The following error scenarios are foreseeable:
 ### Catch up meeting
 <ul>
     <li>Commands could be separate from the main protocol to simplify implementation.</li>
+</ul>
+
+### Catch up meeting 2
+<ul>
+    <li>Checksum to be separated into header checksum and payload checksum, adding an extra byte for this allows checking of the payload length prior to potentially reading an incorrect number of payload bytes.</li>
 </ul>
