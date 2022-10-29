@@ -129,25 +129,30 @@ The ID Acknowledge byte **shall** indicate what the ID of the most recently rece
 
 This value **shall** only be increased if the received packet has an ID which is one value greater than the previous ID Acknowledge value.
 
+### Checksum Algorithm
+The Payload checksum and the Header checksum **shall** both use the CRC-8 algorithm as defaulted to @ http://www.sunshine2k.de/coding/javascript/crc/crc_js.html with the following parameters:
+
+<ul>
+    <li>Polynomial = 0x07</li>
+    <li>Initial value = 0x00</li>
+    <li>Final Xor value = 0x00</li>
+</ul>
+
 ### Payload Checksum
 These 8 bits **shall** hold the checksum of the following fields:
 <ul>
     <li>All Paybload Bytes</li>
 </ul>
 
-_NOTE - Checksum algorithm TBD_
-
 ### Header Checksum
-These 8 bits **shall** hold the checksum of the following fields:
+These 8 bits **shall** hold the checksum of the following fields in order as they appear in the header:
 <ul>
     <li>Protocol Version</li>
+    <li>Payload Length</li>
     <li>ID Number</li>
     <li>ID Acknowledge</li>
-    <li>Payload Length Bytes</li>
     <li>Payload Checksum</li>
 </ul>
-
-_NOTE - Checksum algorithm TBD_
 
 ### Payload
 The payload shall consist of at minimum a single byte which contains the command associated with the payload as defined in the table below:
