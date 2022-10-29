@@ -363,7 +363,7 @@ The EEG Data payload data **shall** contain EEG Data in the following format.
     <tr>
         <td>1 + (Number of samples per channel * 2 * (n+1))</td>
         <td>Number of samples per channel * 2</td>
-        <td>All channel data for channel n as signed 16 bit values representing a number of microvolts</td>
+        <td>All channel data for channel n as signed 16 bit values (MSB first) representing the number of microvolts</td>
     </tr>
 </table>
 
